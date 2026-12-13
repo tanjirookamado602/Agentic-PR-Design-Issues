@@ -1,0 +1,160 @@
+comment_id,pull_request_id,path,body,is_design_issue,category,confidence,reasoning,manual_is_design_issue
+2433034262,,docfx/docs/shallow-cloning-agents.md,"```suggestion
+**As of Nerdbank.GitVersioning v3.9, the git engine is automatically disabled when running under Dependabot**, eliminating the need for manual configuration in most cases.
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2909241344,,src/relay_control/ephemeral_executor.rs,We don't want any auth to ever happen on this relay plane. The inbox plane is the only place where auth makes sense for fetching events. ,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2789195134,,src/libraries/System.Private.CoreLib/src/System/Reflection/Emit/DynamicMethod.cs,Added DefineParameter method remarks in commit 2f4fe14.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2397842218,,src/m-r/Mama/Mama.BufferList.cs,"Change this to be consistent with stream hub; and we will repurpose this to auto-prune the actual collection (not the buffer), similarly to stream hub.
+
+```suggestion
+    private const int DefaultMaxSize = = (int)(0.9 * int.MaxValue);
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2837225398,,workflows/repo-assist.md,@copilot No this should be task10 and should not be a mandatory task - the only mandatory task is reporting ,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2556535521,,test/table_dynamic_merge_validation_test.go,"Error handling is inconsistent. The `MergeCellsHorizontal` calls on lines 179-181 don't check for errors, while the same operation on line 98 does check and fails the test if an error occurs. All merge operations should consistently check for errors to ensure test reliability.
+```suggestion
+		if err := table.MergeCellsHorizontal(0, 1, 3); err != nil {
+			t.Fatalf(""合并单元格失败 (0,1,3): %v"", err)
+		}
+		if err := table.MergeCellsHorizontal(14, 0, 2); err != nil {
+			t.Fatalf(""合并单元格失败 (14,0,2): %v"", err)
+		}
+		if err := table.MergeCellsHorizontal(28, 2, 4); err != nil {
+			t.Fatalf(""合并单元格失败 (28,2,4): %v"", err)
+		}
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2132371025,,content/changelog/2025-06-06.md,"```suggestion
+    - The package now prints a security warning to the console when a connection is made in a web browser. This behavior can be suppressed with a new configuration option: `disableWarningInBrowsers`.
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2299474151,,vllm/envs/__init__.py,Just use import `.variables`,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2915845714,,Screenbox/Controls/CompositeTrackPicker.xaml.cs,Typo in comment: 'unexepected' should be 'unexpected'.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2893910023,,src/coreclr/inc/loaderheap.h,"I would certainly look nicer if all loader heaps can be traversed the same way. I guess it was the idea behind `UnlockedLoaderHeapBaseTraversable`.
+
+How is the multiple inheritance messing up the offsets?",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2933610725,,src/channels/plugins/agent-tools/whatsapp-login.ts,"Fixed in 6f7a82368. whatsapp_login now forwards timeoutMs both in the web.login.wait params and in the callGatewayTool transport options, so the gateway no longer times out at 30s while the QR wait flow is still valid. Verified with pnpm exec vitest run src/channels/plugins/agent-tools/whatsapp-login.test.ts src/agents/pi-tools.whatsapp-login-gating.test.ts.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2984539589,,pkg/workflow/checkout_manager.go,"Done in 6c2f7df — replaced `make([]string, 0, capacity)` with `make([]string, 0)` and removed the `math` import.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2530457064,,.github/workflows/docs-noob-tester.md,@copilot allow * in bash,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2837224394,,R/primary-keys.R,"Pluralize, add tests for singular and plural. Use .field for table names and .code for the code.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2672447791,,vico/compose/src/commonMain/kotlin/com/patrykandpatrick/vico/compose/cartesian/VicoZoomState.kt,"```suggestion
+      ""The zoom factor produced by `maxZoom` ($maxValue) must be no smaller than that produced "" +
+        ""by `minZoom` ($minValue).""
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2951666679,,testing/camunda-process-test-java/src/main/java/io/camunda/process/test/api/assertions/VariableSelectors.java,@copilot create another selector to filter by process instance key.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2254281364,,src/Shared/CommunicationsUtilities.cs,"Could be `in TaskHostParameters taskHostParameters`, but I doubt it'd make a measurable difference.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+3002870753,,codex-rs/app-server/src/transport/remote_control/protocol.rs,"```
+use url::{Host, Url};
+
+fn is_allowed_chatgpt_host(host: &str) -> bool {
+    host == ""chatgpt.com""
+        || host == ""chatgpt-staging.com""
+        || host.ends_with("".chatgpt.com"")
+        || host.ends_with("".chatgpt-staging.com"")
+}
+
+fn is_localhost(host: Option<Host<&str>>) -> bool {
+    match host {
+        Some(Host::Domain(""localhost"")) => true,
+        Some(Host::Ipv4(ip)) => ip.is_loopback(),
+        Some(Host::Ipv6(ip)) => ip.is_loopback(),
+        _ => false,
+    }
+}
+
+match (remote_control_url.scheme(), remote_control_url.host()) {
+    (""https"", Some(Host::Domain(host)))
+        if is_localhost(remote_control_url.host()) || is_allowed_chatgpt_host(host) => {}
+    (""https"", host) if is_localhost(host) => {}
+    (""http"", host) if is_localhost(host) => {}
+    _ => return Err(...),
+}
+```
+?",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2729900796,,rust/gui-client/src-tauri/src/updates.rs,This is a pretty useless test because it doesn't use any production code. We should model the response as a struct and test the deserialisation of that.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2403948095,,.github/scripts/run_tests.sh,Could you please provide the complete error message? The error text appears to be truncated. I need to see the full stack trace to diagnose the issue properly.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2807155382,,cmd_migrate_test.go,"The PR description claims comprehensive testing for the EXDEV fallback, but this note indicates the cross-device path isn’t tested here and there don’t appear to be integration tests in this repo to cover it. Consider making `moveDir` testable by injecting/wrapping the rename operation so you can deterministically simulate an `*os.LinkError` with `syscall.EXDEV` and verify the copy+remove behavior and cleanup-on-failure logic.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2735597605,,docs/arc42/06-runtime-view.md,Updated to WCAG 2.2 Level AAA. (ce870f9),False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2704699592,,libs/game-state/src/lib/services/cards/titanforged-traps.ts,"@cursoragent This is probably incorrect - if the card is played when you're a Rogue for instance, you should be able to discover Rogue secrets",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+1956754904,,tests/_runtime/test_executor.py,"Tests don't actually capture the intended behavior.
+```python
+3;
+```
+
+But assignment expression would return anything anyway",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2217420131,,crates/horizon_event_system/src/system/handlers.rs,Hard-coded default IP address and port should be replaced with a configurable constant or extracted from configuration. The unwrap() could also panic if the address format changes.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",True
+2925161418,,crates/libs/rdl/tests/guid-derive.rdl,"Done in 2574b66. The local `attribute GuidAttribute` definition has been removed and all explicit GUID annotations now use the fully-qualified `#[Windows::Foundation::Metadata::Guid(...)]` form. The test reader now uses `.reference(""../bindgen/default/Windows.winmd"")` to resolve the attribute.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2431395641,,documentation/docs/reference/nomad.md,"🚫 **[linkspector]** <sub>reported by [reviewdog](https://github.com/reviewdog/reviewdog) :dog:</sub><br>Cannot reach https://www.nomadproject.io/ Status: 429
+<!-- __reviewdog__:ChAzMGJlYmZmYjBmNDc3MWE3EgtMaW5rc3BlY3Rvcg== -->
+",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2972795787,,pkg/workflow/tools_parser.go,"`parseCommaSeparatedOrNewlineList` discards empty items, so inputs like `""user1,,user2""` or `""user1, \n""` won’t trigger the “no empty string entries” validation that applies to array-form configs. If empty entries should be rejected (as the tests/docs imply), consider keeping empties so validation can fail, or add explicit validation for the string-form before normalizing.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2938799225,,apps/web/modules/ee/billing/lib/organization-billing.ts,"good catch; makes sense :-)
+
+I pushed an update resolving this.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2890804914,,.github/workflows/nightly-tests.yaml,"This is intentional for now.
+
+We’re currently stabilizing the `v1.0.0_alpha` release branch, so the nightly workflow is deliberately pinned to:
+
+```yaml
+with:
+  ref: v1.0.0_alpha
+```
+
+to ensure scheduled/manual nightly runs always test that branch’s code.
+
+This does **not** affect PR CI for feature branches, since PR checks are run by `test.yaml` (pull_request workflow), which still tests the PR’s changes.
+
+Once `v1.0.0_alpha` is merged to `master/main`, we plan to either:
+1. remove the hardcoded `ref`, or
+2. make `workflow_dispatch` ref configurable via input.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2985546573,,eng/tools/generator/cmd/v2/common/generation.go,"Added the `generationType == ""MigrateToTypeSpec""` gate so `build.go` is only deleted during Swagger→TypeSpec migration, not routine TypeSpec updates. Applied in f861cfda.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2183747986,,apps/fortuna/src/eth_utils/utils.rs,"I'm pretty sure you can do this with less code. You don't typically have to fill in gas_price and nonce and stuff manually. Perplexity gave me this code:
+
+https://www.perplexity.ai/search/how-do-i-do-an-eth-transfer-us-MznYmvPOQmGv0e3CCO0qWQ",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2257225560,,crates/oxc_codegen/src/lib.rs,"`s` is no longer used after here, so `clone` is necessary.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2723572379,,.copilot/project.json,Fixed all tool usage paths to ./build/bin/ubpf_test. Commit: 52e8492,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2573572676,,README.md,This documentation is still missaligned with implmentation. Threshold icons will always trake precendence over the threshold - please state this here accordingly.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2596655643,,tests/test_gui_app.py,"@jules consider this suggestion and add test
+> While the test now includes better handling for background threads, there's no test coverage for the new progressive loading functionality (e.g., scanChunkReady signal emission, _on_scan_chunk_ready method, _flush_buffer method, or the incremental model updates). Consider adding tests that verify chunks are properly emitted and processed during scanning.
+
+```
+# The scanner runs in a background thread.  Pump the event loop until the
+    # index file is created or we time out, to avoid race conditions.
+    deadline = time.monotonic() + 5.0
+    index_path = tmp_path / "".iPhoto"" / ""index.jsonl""
+    while not index_path.exists() and time.monotonic() < deadline:
+        qapp.processEvents()
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2400449772,,src/main/io/beeper.c,This goes into line 38 (alphabetical order),False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2469538297,,.github/workflows/sync-sample-projects-version.yml,"The extraction logic for `CURRENT_VERSION` does not trim whitespace. While `sed` typically handles this, adding `tr -d ' '` as done in line 48 would ensure consistency and prevent potential whitespace comparison issues.
+```suggestion
+              CURRENT_VERSION=$(grep 'shaft_engine.version' ""$POM_FILE"" | sed 's/.*<shaft_engine.version>\(.*\)<\/shaft_engine.version>.*/\1/' | head -1 | tr -d ' ')
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2835372676,,braindecode/datasets/base.py,"The `__repr__` method calls `self.get_metadata()` which concatenates metadata from all datasets (line 1217). For large BaseConcatDataset instances with many windows, this could be expensive as it creates a full concatenated DataFrame just to compute summary statistics. Consider optimizing this by either: 1) Computing window info from the first dataset only (similar to how channel info is computed), or 2) Iterating through datasets to compute aggregated statistics without creating the full concatenated DataFrame. This would make repr operations faster and more memory-efficient for large datasets.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2728140562,,packages/components/src/components/select/select.lite.tsx,"the showcases aren't really tests (or in other words only for visual regression), so adding these aspects wouldn't be differentiable visually by the others.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2651436413,,src/tabpfn/preprocessors/definitions.py,"The type annotation for `X_raw` and `y_raw` uses string literal ""torch.Tensor"" but torch is not imported under TYPE_CHECKING. This could cause issues with type checkers. Consider adding `import torch` under the TYPE_CHECKING block to make the forward reference resolvable, or use a fully qualified string like ""torch.Tensor"" consistently.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2621951986,,src/Uno.UI/UI/Xaml/Markup/Reader/XamlObjectBuilder.cs,"The exception handling logic swallows all non-XamlParseException errors when FeatureConfiguration.XamlReader.FailOnUnknownProperties is false. This could hide legitimate errors (like NullReferenceException, ArgumentException, etc.) that should be surfaced to developers. The catch block should be more selective, only catching exceptions specifically related to unknown properties rather than silently ignoring all exceptions.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2411560318,,src/Aspire.Hosting.Azure/Provisioning/Provisioners/AzureProvisioner.cs,Renamed parameter from `userSecretsManager` to `deploymentStateManager` in AzureProvisioner constructor and updated all references throughout the class. Commit: [hash in commit],False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2510229302,,src/Controls/tests/Xaml.UnitTests/Issues/GhXSGDeadCode.xaml.cs,Removed the runtime test. The snapshot test in SourceGen.UnitTests now verifies the full generated output (commit 6bcdafd).,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2659918130,,middleware/cache/cache.go,"Added in commit 7951c84. New test `Test_Cache_RevalidationWithMaxBytes` includes 4 scenarios:
+- max-age=0 revalidation with successful storage
+- min-fresh revalidation with MaxBytes enabled
+- Revalidation respecting MaxBytes eviction
+- Non-cacheable response preserving old entry
+
+All tests verify heap accounting and storedBytes remain consistent.",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2413905021,,apps/ehr/src/features/visits/shared/hooks/useDebounceNotesField.ts,"This will unnecessarily fetch data because this hook fetches data when you call it. If you only need a refetch API, it's better to use useChartData({enabled: false}). However, it looks like useChartFields might be more appropriate here than useChartData. If it works with the current hook, could you try removing the refetch to see if it continues working without it?",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2353809559,,website/docs/targets.md,@copilot  This is a container... this makes no sense at all.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2595888470,,workbench/example/workflows/97_bench.ts,"The chunk size calculation is incorrect. The comment states ~100 bytes per chunk, but the actual size is ~96 bytes.
+
+Breakdown:
+- `chunk-` = 6 bytes
+- `000` = 3 bytes (padded number)
+- `-` = 1 byte
+- `x`.repeat(85) = 85 bytes
+- `\n` = 1 byte
+Total: 96 bytes
+
+To achieve ~100 bytes as stated in the comment, change `chunkSize - 15` to `chunkSize - 11`.
+```suggestion
+        const content = `chunk-${i.toString().padStart(3, '0')}-${'x'.repeat(chunkSize - 11)}\n`;
+```",False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2573232750,,packages/waku/src/lib/utils/path.ts,I wonder if we could check `basePath` in `defineConfig`.,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
+2930638461,,app/static/js/main.js,这里将 `res.email` / `res.message` / `res.error` 直接拼进 `innerHTML`，如果导入的 JSON/服务端返回内容包含 HTML 字符，将在管理后台页面执行，存在 XSS 风险。建议创建 `td` 并用 `textContent` 赋值（或先做统一的 HTML escape），避免把不可信数据注入到 `innerHTML`。,False,,0.92,"Comment addresses local implementation details, syntax, tests, or general nits.",False
